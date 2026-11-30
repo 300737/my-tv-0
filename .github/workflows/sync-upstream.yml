@@ -5,8 +5,8 @@ name: Sync upstream
 # - 手动触发时可选 theirs (冲突处取上游) / ours (冲突处保留本地)
 on:
   schedule:
-    # 每 6 小时一次 (UTC)，错开整点避免 GitHub 调度高峰
-    - cron: '23 */6 * * *'
+    # 每 6 小时一次 (UTC)，分钟数按仓库错开，避免 40 个仓库同一时刻抢并发
+    - cron: '59 */6 * * *'
   workflow_dispatch:
     inputs:
       mode:
